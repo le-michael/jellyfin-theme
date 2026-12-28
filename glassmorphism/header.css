@@ -59,6 +59,11 @@
   border-radius: 0.75em;
 }
 
+.layout-tv .skinHeader .emby-tab-button.show-focus:focus,
+.layout-tv .skinHeader .emby-tab-button.show-focus:focus-visible {
+  transform: scale(1.06) !important;
+}
+
 .layout-tv .skinHeader .headerButton:focus,
 .layout-tv .skinHeader .headerButton:focus-visible,
 .layout-tv .skinHeader .emby-tab-button:focus,
