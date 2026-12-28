@@ -127,6 +127,11 @@
     transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
 }
 
+.layout-tv .detailButton:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
 .layout-tv .detailButton:focus,
 .layout-tv .detailButton:focus-visible {
     background-color: var(--jf-focus-surface) !important;
@@ -245,11 +250,13 @@ html{
 }
 
 .layout-tv .detailTrackSelect:focus,
-.layout-tv .detailTrackSelect:focus-visible {
+.layout-tv .detailTrackSelect:focus-visible,
+.layout-tv .emby-select-withcolor:focus,
+.layout-tv .emby-select-tv-withcolor:focus {
     background-color: var(--jf-focus-surface) !important;
-    border-color: var(--jf-focus-border);
+    border-color: var(--jf-focus-border) !important;
     box-shadow: var(--jf-focus-glow-sm);
-    color: #fff;
+    color: #fff !important;
     outline: none !important;
 }
 
