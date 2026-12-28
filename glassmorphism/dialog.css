@@ -88,6 +88,10 @@
   transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
 }
 
+.layout-tv .actionSheetMenuItem:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
 .layout-tv .actionSheetMenuItem:focus,
 .layout-tv .actionSheetMenuItem:focus-visible {
   background-color: var(--jf-focus-surface) !important;
@@ -101,6 +105,40 @@
 .layout-tv .actionSheetMenuItem:focus .listItemBodyText,
 .layout-tv .actionSheetMenuItem:focus-visible .listItemBodyText {
   color: #fff !important;
+}
+
+/* TV mode Sort & Filter dialogs: replace #00a4dc cyan focus on radios, checkboxes & collapsible headers */
+.layout-tv .emby-collapsible-button {
+  border-radius: 0.75em !important;
+  transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .emby-collapsible-button.show-focus:focus,
+.layout-tv .emby-collapsible-button:focus-visible {
+  background-color: var(--jf-focus-surface) !important;
+  color: #fff !important;
+  box-shadow: var(--jf-focus-glow-sm);
+  transform: scale(1.02) !important;
+  outline: none !important;
+}
+
+.layout-tv .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__inner-circle,
+.layout-tv .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__outer-circle {
+  color: #fff !important;
+}
+
+.layout-tv .mdl-radio__focus-circle {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.layout-tv .emby-checkbox:focus + span + .checkboxOutline {
+  border-color: var(--jf-focus-border) !important;
+  box-shadow: var(--jf-focus-glow-sm);
+}
+
+.layout-tv .emby-checkbox:checked + span + .checkboxOutline {
+  border-color: var(--jf-focus-border) !important;
+  background-color: var(--jf-focus-surface) !important;
 }
 
 .css-epnusv{

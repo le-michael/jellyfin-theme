@@ -14,14 +14,21 @@
     transform: translateY(-5px);
 }
 
-.cardImageContainer, .cardPadder, .cardOverlayContainer, .cardContent{
+.cardImageContainer,
+.cardPadder,
+.cardBox:not(.visualCardBox) .cardPadder,
+.cardOverlayContainer,
+.cardContent,
+.cardScalable,
+.card .blurhash-canvas {
     border-radius: 0;
     border-top-right-radius: var(--jf-card-borderRadius);
     border-top-left-radius: var(--jf-card-borderRadius);
 }
 
-.cardPadder{
-    box-shadow: 0 0 0 0;
+.cardBox:not(.visualCardBox) .cardPadder,
+.cardPadder {
+    box-shadow: none;
 }
 
 .cardText{
@@ -86,7 +93,8 @@
     padding-inline: 1.4dvw;
 }
 
-.indicator{
+.indicator,
+.mediaSourceIndicator {
     background-color: var(--jf-palette-background-transparent);
     backdrop-filter: var(--jf-blur-base);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
@@ -115,15 +123,27 @@
     background-color: var(--jf-palette-primary-main-transparent);
 }
 
-.detailImageContainer .card .cardBox{
+.detailImageContainer .card .cardBox {
     padding: 0 !important;
 }
 
-.detailImageContainer .card .cardBox:hover{
+.detailImageContainer .card .cardBox:hover {
     transform: translateY(0);
 }
 
-.cardPadder-portrait > div.cardImageContainer{
+/* Full 4-corner radius for detail poster/portrait/episode cards and any footerless card */
+.detailImageContainer .card .cardScalable,
+.detailImageContainer .card .cardPadder,
+.detailImageContainer .card .cardImageContainer,
+.detailImageContainer .card .cardOverlayContainer,
+.detailImageContainer .card .cardContent,
+.detailImageContainer .card .blurhash-canvas,
+.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardScalable,
+.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardPadder,
+.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardImageContainer,
+.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardOverlayContainer,
+.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardContent,
+.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .blurhash-canvas {
     border-radius: var(--jf-card-borderRadius);
 }
 
@@ -162,9 +182,10 @@
     border-color: transparent !important;
 }
 
-/* Align scroller and item detail card rows flush with their section headings (TV & desktop) */
+/* Align scroller, item detail, and padded-parent list rows flush with their section headings */
 .emby-scroller .itemsContainer,
-.itemDetailPage .itemsContainer {
+.itemDetailPage .itemsContainer,
+.padded-left .itemsContainer:not(.padded-left) {
     padding-inline: 0 !important;
 }
 
@@ -277,11 +298,18 @@
 }
 
 /* Avoid nested backdrop-filter GPU readbacks inside scaling TV cards */
-.layout-tv .indicator {
+.layout-tv .indicator,
+.layout-tv .mediaSourceIndicator {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background-color: rgba(var(--jf-prim-background-default), 0.78);
     border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+}
+
+.layout-tv .indicator > svg,
+.layout-tv .mediaSourceIndicator > svg {
+    fill: #fff;
 }
 
 .layout-tv .itemProgressBar,
@@ -319,5 +347,170 @@
 .layout-tv .homeLibraryButton:focus::after,
 .layout-tv .homeLibraryButton:focus-visible::after {
     opacity: 1;
+}
+
+/* TV mode episode list rows & thumbnails: rounded glass cards + frosted-white focus */
+.layout-tv .listItemImage {
+    border-radius: 0.6em;
+    overflow: hidden;
+}
+
+.layout-tv .listItemImage-large-tv {
+    border-radius: var(--jf-card-borderRadius);
+    overflow: hidden;
+}
+
+.layout-tv .listItemImageButton:hover {
+    background: var(--jf-focus-surface) !important;
+    color: #fff !important;
+}
+
+.layout-tv .listItem.listItem-largeImage {
+    border-radius: var(--jf-card-borderRadius) !important;
+    padding: 0.55em !important;
+    margin-bottom: 0.6em;
+    transform-origin: left center;
+    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .listItem.listItem-largeImage:hover {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.layout-tv .listItem.listItem-largeImage:focus,
+.layout-tv .listItem.listItem-largeImage:focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    transform: scale(1.015) !important;
+    outline: none !important;
+}
+
+/* TV mode settings/menu list rows (e.g. User Preferences): frosted rows instead of solid #00a4dc bars */
+.layout-tv .listItem-border {
+    border-radius: 0.75em !important;
+    transition: background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .listItem-border:hover {
+    background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+.layout-tv .listItem-border.show-focus:focus,
+.layout-tv .listItem-border:focus,
+.layout-tv .listItem-border:focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    color: #fff !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    border-color: transparent !important;
+    outline: none !important;
+}
+
+.layout-tv .listItem-border:focus .listItemIcon,
+.layout-tv .listItem-border:focus .listItemBodyText {
+    color: #fff !important;
+}
+
+/* TV mode toolbar icon buttons, ActionSheet close, alpha picker & Search on-screen keyboard */
+.layout-tv .paper-icon-button-light:not(:disabled) {
+    border-radius: 9999px;
+    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .paper-icon-button-light:hover:not(:disabled),
+.layout-tv .paper-icon-button-light:active:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.layout-tv .paper-icon-button-light.show-focus:focus,
+.layout-tv .paper-icon-button-light:focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    color: #fff !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    transform: scale(1.12);
+    outline: none !important;
+}
+
+.layout-tv .alphaPickerButton-tv {
+    border-radius: 9999px !important;
+    transition: transform 0.15s var(--jf-ease-default), background-color 0.18s var(--jf-ease-default), box-shadow 0.18s var(--jf-ease-default), color 0.18s var(--jf-ease-default);
+}
+
+.layout-tv .alphaPickerButton-tv:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.layout-tv .alphaPickerButton-tv:focus,
+.layout-tv .alphaPickerButton-tv:focus-visible,
+.layout-tv .alphaPickerButton-tv.paper-icon-button-light:focus,
+.layout-tv .alphaPickerButton-tv.paper-icon-button-light:focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    color: #fff !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    transform: scale(1.12);
+    outline: none !important;
+}
+
+/* TV mode metadata links, breadcrumbs, Show more, Search suggestions & #/list text toolbar buttons */
+.layout-tv .button-link.emby-button,
+.layout-tv .overview-expand.emby-button,
+.layout-tv .button-flat.emby-button:not(.detailButton):not(.sectionTitleTextButton):not(.headerButton):not(.emby-tab-button) {
+    border-radius: 9999px !important;
+    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .button-link.emby-button:hover,
+.layout-tv .overview-expand.emby-button:hover,
+.layout-tv .button-flat.emby-button:not(.detailButton):not(.sectionTitleTextButton):not(.headerButton):not(.emby-tab-button):hover {
+    color: #fff !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.layout-tv .button-link.emby-button.show-focus:focus,
+.layout-tv .button-link.emby-button:focus-visible,
+.layout-tv .overview-expand.emby-button.show-focus:focus,
+.layout-tv .overview-expand.emby-button:focus-visible,
+.layout-tv .button-flat.emby-button:not(.detailButton):not(.sectionTitleTextButton):not(.headerButton):not(.emby-tab-button).show-focus:focus,
+.layout-tv .button-flat.emby-button:not(.detailButton):not(.sectionTitleTextButton):not(.headerButton):not(.emby-tab-button):focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    color: #fff !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    transform: scale(1.06) !important;
+    outline: none !important;
+}
+
+.layout-tv .button-link.emby-button.show-focus:focus,
+.layout-tv .button-link.emby-button:focus-visible {
+    padding: 0.12em 0.5em;
+}
+
+/* TV mode text inputs (e.g. Search box) & focused field labels */
+.layout-tv .emby-input,
+.layout-tv .emby-textarea {
+    border-radius: 9999px;
+    background-color: var(--jf-palette-background-transparent);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+    padding-inline: 1em;
+    transition: background-color 0.2s var(--jf-ease-default), border-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .emby-textarea {
+    border-radius: var(--jf-card-borderRadius);
+}
+
+.layout-tv .emby-input:focus,
+.layout-tv .emby-textarea:focus {
+    background-color: var(--jf-focus-surface) !important;
+    border-color: var(--jf-focus-border) !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    color: #fff;
+    outline: none !important;
+}
+
+.layout-tv .inputLabelFocused,
+.layout-tv .selectLabelFocused,
+.layout-tv .textareaLabelFocused {
+    color: #fff !important;
 }
 
