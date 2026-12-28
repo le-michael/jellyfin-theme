@@ -170,8 +170,8 @@ html{
 #reactRoot:has([aria-controls="library-view-menu"]) > .backgroundContainer {
     background: none;
     background-color: var(--jf-palette-background-transparent);
-    backdrop-filter: var(--jf-blur-base) saturate(50%) brightness(30%);
-    -webkit-backdrop-filter: var(--jf-blur-base) saturate(50%) brightness(30%);
+    backdrop-filter: blur(16px) saturate(50%) brightness(30%);
+    -webkit-backdrop-filter: blur(16px) saturate(50%) brightness(30%);
     position: fixed;
     top: 0;
     left: 0;
@@ -194,6 +194,27 @@ html{
 #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer > .backdropImage,
 #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer > .backdropImage {
   animation: kenBurns 30s ease-in-out infinite alternate;
+}
+
+/* TV mode: replace continuous full-screen backdrop-filter + kenBurns with a GPU-cached static blurred backdrop */
+.layout-tv #reactRoot:has(#indexPage:not(.hide)) > .backgroundContainer,
+.layout-tv #reactRoot:has([aria-controls="library-view-menu"]) > .backgroundContainer {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(var(--jf-prim-background-default), 0.72);
+}
+
+.layout-tv #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer,
+.layout-tv #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer {
+    height: 100dvh;
+    animation: none;
+}
+
+.layout-tv #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer > .backdropImage,
+.layout-tv #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer > .backdropImage {
+    animation: none;
+    filter: blur(16px) saturate(70%) brightness(45%);
+    transform: scale(1.06);
 }
 
 @keyframes kenBurns {
