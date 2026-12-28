@@ -198,23 +198,28 @@
 .layout-tv .sectionTitleTextButton {
     align-items: center;
     border-radius: 9999px !important;
-    padding: 0.22em 0.65em !important;
+    padding: 0.34em 0.55em 0.34em 0.85em !important;
     transform-origin: left center;
     transition: transform 0.13s var(--jf-ease-default);
 }
 
 .layout-tv .sectionTitleTextButton:not(.padded-left) {
-    margin-left: -0.65em !important;
+    margin-left: -0.85em !important;
 }
 
 .layout-tv .sectionTitleTextButton.padded-left {
-    margin-left: calc(3.3% - 0.65em) !important;
-    margin-left: calc(max(env(safe-area-inset-left), 3.3%) - 0.65em) !important;
+    margin-left: calc(3.3% - 0.85em) !important;
+    margin-left: calc(max(env(safe-area-inset-left), 3.3%) - 0.85em) !important;
 }
 
-.layout-tv .sectionTitleTextButton > .sectionTitle,
+.layout-tv .sectionTitleTextButton > .sectionTitle {
+    margin: 0 !important;
+    line-height: 1.15 !important;
+}
+
 .layout-tv .sectionTitleTextButton > .material-icons {
-    margin-bottom: 0 !important;
+    margin: 0 -0.18em 0 0.04em !important;
+    line-height: 1 !important;
 }
 
 .layout-tv .sectionTitleTextButton:hover {
@@ -236,6 +241,11 @@
 .layout-tv .detailPageSecondaryContainer .emby-scroller {
     margin-left: -24px;
     padding-left: 24px !important;
+}
+
+/* Promote horizontal TV shelves (e.g. Genres rows) to composited scroll layers */
+.layout-tv .itemsContainer.scrollX {
+    will-change: scroll-position;
 }
 
 /* Skip layout & paint for off-screen TV shelf rows while preserving focus glow clearance */
