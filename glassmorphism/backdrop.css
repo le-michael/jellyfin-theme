@@ -88,12 +88,15 @@
     padding-right: 50dvw !important;
 }
 
-.layout-tv .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailRibbon {
+/* Align TV detail title, description, and secondary sections on the same left rail without relying on :has() */
+.layout-tv .itemDetailPage .detailRibbon {
     padding-left: 3.3% !important;
+    padding-left: max(env(safe-area-inset-left), 3.3%) !important;
 }
 
-.layout-tv .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent {
+.layout-tv .itemDetailPage .detailPagePrimaryContent {
     padding-left: 3.3% !important;
+    padding-left: max(env(safe-area-inset-left), 3.3%) !important;
     padding-right: 45dvw !important;
 }
 

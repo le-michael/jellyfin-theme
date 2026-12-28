@@ -162,19 +162,59 @@
     border-color: transparent !important;
 }
 
-/* TV mode card alignment, focus scale, and GPU-composited frosted-white focus glow */
-.layout-tv .emby-scroller .itemsContainer {
-    padding-inline: 0;
+/* Align scroller and item detail card rows flush with their section headings (TV & desktop) */
+.emby-scroller .itemsContainer,
+.itemDetailPage .itemsContainer {
+    padding-inline: 0 !important;
 }
 
+/* TV mode card alignment, section heading focus, and GPU-composited frosted-white focus glow */
 .layout-tv .sectionTitleContainer-cards,
 .layout-tv .homeSectionsContainer .section0 .sectionTitle {
     margin-bottom: 0.4em;
 }
 
+.layout-tv .sectionTitleTextButton {
+    align-items: center;
+    border-radius: 9999px !important;
+    padding: 0.22em 0.65em !important;
+    transform-origin: left center;
+    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .sectionTitleTextButton:not(.padded-left) {
+    margin-left: -0.65em !important;
+}
+
+.layout-tv .sectionTitleTextButton.padded-left {
+    margin-left: calc(3.3% - 0.65em) !important;
+    margin-left: calc(max(env(safe-area-inset-left), 3.3%) - 0.65em) !important;
+}
+
+.layout-tv .sectionTitleTextButton > .sectionTitle,
+.layout-tv .sectionTitleTextButton > .material-icons {
+    margin-bottom: 0 !important;
+}
+
+.layout-tv .sectionTitleTextButton:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.layout-tv .sectionTitleTextButton.show-focus:focus,
+.layout-tv .sectionTitleTextButton:focus,
+.layout-tv .sectionTitleTextButton:focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    color: #fff !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    transform: scale(1.04) !important;
+    outline: none !important;
+}
+
 .layout-tv .detailPageSecondaryContainer .emby-scroller {
     margin-left: -24px;
-    padding-left: 24px;
+    padding-left: 24px !important;
 }
 
 .layout-tv .card {
