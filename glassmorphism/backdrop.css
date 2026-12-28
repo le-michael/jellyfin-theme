@@ -101,7 +101,7 @@
 }
 
 /* Fallback: when Backdrops are disabled or unavailable in TV mode, show the poster card on the right */
-.layout-tv #reactRoot:has(> .backgroundContainer:not(.withBackdrop)) .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailImageContainer:not(.hide-tv) {
+:where(.layout-tv .backgroundContainer:not(.withBackdrop) ~ .mainAnimatedPages) .detailImageContainer:not(.hide-tv) {
     display: block;
     position: absolute;
     top: 2dvh;
@@ -110,7 +110,7 @@
     z-index: 2;
 }
 
-.layout-tv #reactRoot:has(> .backgroundContainer:not(.withBackdrop)) .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailImageContainer .card {
+:where(.layout-tv .backgroundContainer:not(.withBackdrop) ~ .mainAnimatedPages) .detailImageContainer .card {
     position: relative;
     left: 0 !important;
     top: 0 !important;
@@ -124,7 +124,7 @@
 
 .layout-tv .detailButton {
     border-radius: 999px;
-    transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+    transition: transform 0.13s var(--jf-ease-default);
 }
 
 .layout-tv .detailButton:hover {
@@ -137,8 +137,6 @@
     background-color: var(--jf-focus-surface) !important;
     color: #fff !important;
     box-shadow: var(--jf-focus-glow-sm);
-    backdrop-filter: var(--jf-blur-base);
-    -webkit-backdrop-filter: var(--jf-blur-base);
     transform: scale(1.12);
     outline: none !important;
 }
@@ -174,8 +172,7 @@ html{
 }
 
 
-#reactRoot:has(#indexPage:not(.hide)) > .backgroundContainer,
-#reactRoot:has([aria-controls="library-view-menu"]) > .backgroundContainer {
+body.withSectionTabs #reactRoot > .backgroundContainer {
     background: none;
     background-color: var(--jf-palette-background-transparent);
     backdrop-filter: blur(16px) saturate(50%) brightness(30%);
@@ -188,8 +185,7 @@ html{
     z-index: 0;
 }
 
-#reactRoot:has(#indexPage:not(.hide)) > .backdropContainer,
-#reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer {
+body.withSectionTabs #reactRoot > .backdropContainer {
     position: fixed;
     top: 0;
     left: 0;
@@ -199,27 +195,23 @@ html{
     animation-range: entry 0% cover 100%;
 }
 
-#reactRoot:has(#indexPage:not(.hide)) > .backdropContainer > .backdropImage,
-#reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer > .backdropImage {
+body.withSectionTabs #reactRoot > .backdropContainer > .backdropImage {
   animation: kenBurns 30s ease-in-out infinite alternate;
 }
 
 /* TV mode: replace continuous full-screen backdrop-filter + kenBurns with a GPU-cached static blurred backdrop */
-.layout-tv #reactRoot:has(#indexPage:not(.hide)) > .backgroundContainer,
-.layout-tv #reactRoot:has([aria-controls="library-view-menu"]) > .backgroundContainer {
+.layout-tv body.withSectionTabs #reactRoot > .backgroundContainer {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background-color: rgba(var(--jf-prim-background-default), 0.72);
 }
 
-.layout-tv #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer,
-.layout-tv #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer {
+.layout-tv body.withSectionTabs #reactRoot > .backdropContainer {
     height: 100dvh;
     animation: none;
 }
 
-.layout-tv #reactRoot:has(#indexPage:not(.hide)) > .backdropContainer > .backdropImage,
-.layout-tv #reactRoot:has([aria-controls="library-view-menu"]) > .backdropContainer > .backdropImage {
+.layout-tv body.withSectionTabs #reactRoot > .backdropContainer > .backdropImage {
     animation: none;
     filter: blur(16px) saturate(70%) brightness(45%);
     transform: scale(1.06);
@@ -244,8 +236,15 @@ html{
     padding: .1em 1em !important;
 }
 
+/* TV mode: avoid 4x live backdrop-filter blur surfaces on detail track selects */
+.layout-tv .detailTrackSelect {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(var(--jf-prim-background-paper), 0.78);
+}
+
 .layout-tv .detailTrackSelect:disabled {
-    background-color: var(--jf-palette-background-transparent) !important;
+    background-color: rgba(var(--jf-prim-background-paper), 0.65) !important;
     border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
