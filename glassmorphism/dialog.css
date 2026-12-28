@@ -65,8 +65,42 @@
   pointer-events: none;
 }
 
+.dialog.dialog-fullscreen,
+.dialog.actionsheet-fullscreen {
+  border-radius: 0 !important;
+}
+
+.dialog.dialog-fullscreen::before,
+.dialog.actionsheet-fullscreen::before {
+  display: none;
+}
+
 .actionSheetMenuItem:hover{
     background-color: var(--jf-palette-secondary-main-transparent);
+}
+
+.layout-tv .actionSheetScroller {
+  padding: 16px 24px;
+}
+
+.layout-tv .actionSheetMenuItem {
+  border-radius: var(--jf-card-borderRadius);
+  transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .actionSheetMenuItem:focus,
+.layout-tv .actionSheetMenuItem:focus-visible {
+  background-color: var(--jf-focus-surface) !important;
+  color: #fff !important;
+  box-shadow: var(--jf-focus-glow-sm);
+  outline: none !important;
+}
+
+.layout-tv .actionSheetMenuItem:focus .listItemIcon,
+.layout-tv .actionSheetMenuItem:focus-visible .listItemIcon,
+.layout-tv .actionSheetMenuItem:focus .listItemBodyText,
+.layout-tv .actionSheetMenuItem:focus-visible .listItemBodyText {
+  color: #fff !important;
 }
 
 .css-epnusv{

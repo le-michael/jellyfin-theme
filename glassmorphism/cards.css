@@ -156,3 +156,60 @@
     transform: translateY(-5px);
 }
 
+/* TV mode card alignment, focus scale, and frosted-white focus glow */
+.layout-tv .emby-scroller .itemsContainer {
+    padding-inline: 0;
+}
+
+.layout-tv .sectionTitleContainer-cards,
+.layout-tv .homeSectionsContainer .section0 .sectionTitle {
+    margin-bottom: 0.4em;
+}
+
+.layout-tv .detailPageSecondaryContainer .emby-scroller {
+    margin-left: -24px;
+    padding-left: 24px;
+}
+
+.layout-tv .card {
+    overflow: visible;
+}
+
+.layout-tv .cardBox {
+    transition: transform 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), background 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .card:focus,
+.layout-tv .card:focus-visible {
+    outline: none !important;
+    z-index: 10;
+}
+
+.layout-tv .card:focus .cardBox,
+.layout-tv .card:focus-visible .cardBox {
+    transform: scale(1.04) !important;
+    background:
+      linear-gradient(var(--jf-palette-background-paper), var(--jf-palette-background-paper)) padding-box,
+      linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.85)) border-box;
+    box-shadow: var(--jf-focus-glow);
+}
+
+.layout-tv .card:focus .cardScalable,
+.layout-tv .card:focus-visible .cardScalable {
+    transform: none !important;
+}
+
+.layout-tv .cardBox:hover {
+    transform: none;
+}
+
+.layout-tv .homeLibraryButton:focus,
+.layout-tv .homeLibraryButton:focus-visible {
+    transform: scale(1.04) !important;
+    background:
+      linear-gradient(var(--jf-palette-background-paper), var(--jf-palette-background-paper)) padding-box,
+      linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.85)) border-box;
+    box-shadow: var(--jf-focus-glow);
+    outline: none !important;
+}
+
