@@ -58,13 +58,13 @@ Follow these simple steps to apply the Glassmorphism theme to your Jellyfin inst
 3. Paste the following CSS import link:
 
    ```css
-   @import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@main/glassmorphism/theme.css';
+   @import 'https://cdn.jsdelivr.net/gh/le-michael/jellyfin-theme@main/glassmorphism/theme.css';
     ```
 
    with liquid glass (only works on Chromium-based browsers)
 
    ```css
-   @import 'https://cdn.jsdelivr.net/gh/alexyle/jellyfin-theme@liquid-glass/glassmorphism/theme.css';
+   @import 'https://cdn.jsdelivr.net/gh/le-michael/jellyfin-theme@liquid-glass/glassmorphism/theme.css';
    ```
 
 
