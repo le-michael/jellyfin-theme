@@ -15,7 +15,7 @@
 .itemDetailPage:has(.detailImageContainer .cardImageIcon.album) .detailImageContainer:not(.hide-desktop):not(.hide-tv) {
     position: absolute;
     display: block !important;
-    width: 30dvw
+    width: 30dvw;
     height: 30dvw !important;
     left: 4dvw;
     top: 10dvh;
@@ -88,22 +88,75 @@
     padding-right: 50dvw !important;
 }
 
+.layout-tv .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailRibbon {
+    padding-left: 3.3% !important;
+}
+
+.layout-tv .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailPagePrimaryContent {
+    padding-left: 3.3% !important;
+    padding-right: 45dvw !important;
+}
+
+/* Fallback: when Backdrops are disabled or unavailable in TV mode, show the poster card on the right */
+.layout-tv #reactRoot:has(> .backgroundContainer:not(.withBackdrop)) .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailImageContainer:not(.hide-tv) {
+    display: block;
+    position: absolute;
+    top: 2dvh;
+    right: 4dvw;
+    width: min(22dvw, 380px);
+    z-index: 2;
+}
+
+.layout-tv #reactRoot:has(> .backgroundContainer:not(.withBackdrop)) .itemDetailPage:not(:has(.detailImageContainer .cardImageIcon.album)) .detailImageContainer .card {
+    position: relative;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.layout-tv .mainDetailButtons {
+    gap: 0.4em;
+}
+
+.layout-tv .detailButton {
+    border-radius: 999px;
+    transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .detailButton:focus,
+.layout-tv .detailButton:focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    color: #fff !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    backdrop-filter: var(--jf-blur-base);
+    -webkit-backdrop-filter: var(--jf-blur-base);
+    transform: scale(1.12);
+    outline: none !important;
+}
+
 
 .detailPageWrapperContainer{
     background-color: transparent !important;
 }
 
-.layout-desktop .backdropContainer{
+.layout-desktop .backdropContainer,
+.layout-tv .backdropContainer {
     position: absolute;
     left: 30dvw;
+    width: 70dvw;
+    right: 0;
 }
 
 
-.layout-desktop .backgroundContainer {
+.layout-desktop .backgroundContainer,
+.layout-tv .backgroundContainer {
   background-image: linear-gradient(90deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%),
                     linear-gradient(360deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%);
   background-size: cover;
   left: 30dvw;
+  width: 70dvw;
+  right: 0;
   position: absolute;
   opacity: 1;
 }
@@ -155,10 +208,25 @@ html{
 
 .detailTrackSelect{
     border-radius: var(--jf-card-borderRadius);
-    backdrop-filter: var(--jf-blur-base) saturate(50%) brightness(30%);
+    backdrop-filter: blur(16px) saturate(50%) brightness(30%);
+    -webkit-backdrop-filter: blur(16px) saturate(50%) brightness(30%);
     background-color: var(--jf-palette-background-transparent);
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     padding: .1em 1em !important;
+}
+
+.layout-tv .detailTrackSelect:disabled {
+    background-color: var(--jf-palette-background-transparent) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.layout-tv .detailTrackSelect:focus,
+.layout-tv .detailTrackSelect:focus-visible {
+    background-color: var(--jf-focus-surface) !important;
+    border-color: var(--jf-focus-border);
+    box-shadow: var(--jf-focus-glow-sm);
+    color: #fff;
+    outline: none !important;
 }
 
 

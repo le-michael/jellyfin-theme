@@ -1,4 +1,4 @@
-:root{
+html:root{
     --jf-prim-background-default: 24, 24, 27;
     --jf-prim-background-paper: 35, 35, 40;
     --jf-prim-primary-main: 0, 164, 220;
@@ -17,5 +17,10 @@
     --jf-border-gradient: 45deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 41%, rgba(255, 255, 255, 0.1) 57%, rgba(255, 255, 255, 0.3) 100%;
 
     --jf-card-borderRadius: var(--jf-radius-base);
+
+    --jf-focus-surface: rgba(255, 255, 255, 0.16);
+    --jf-focus-border: rgba(255, 255, 255, 0.78);
+    --jf-focus-glow: 0 0 0 2px var(--jf-focus-border), 0 0 24px rgba(255, 255, 255, 0.28), 0 12px 28px rgba(0, 0, 0, 0.45);
+    --jf-focus-glow-sm: 0 0 0 1.5px var(--jf-focus-border), 0 0 18px rgba(255, 255, 255, 0.22);
 
 }

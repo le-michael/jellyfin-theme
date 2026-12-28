@@ -21,3 +21,50 @@
   pointer-events: none;
 
 }
+
+/* TV mode header */
+.layout-tv .skinHeader.skinHeader-withBackground:not(.semiTransparent) {
+  background-color: var(--jf-palette-background-transparent) !important;
+  backdrop-filter: var(--jf-blur-base);
+  -webkit-backdrop-filter: var(--jf-blur-base);
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+.layout-tv .skinHeader.semiTransparent {
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.72) 0%, rgba(24, 24, 27, 0) 100%) !important;
+}
+
+.layout-tv .skinHeader.skinHeader-withBackground:not(.semiTransparent)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding-bottom: 1px;
+  border-radius: inherit;
+  background: linear-gradient(var(--jf-border-gradient));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.layout-tv .skinHeader .headerButton,
+.layout-tv .skinHeader .emby-tab-button {
+  transition: background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+}
+
+.layout-tv .skinHeader .emby-tab-button {
+  border-radius: 0.75em;
+}
+
+.layout-tv .skinHeader .headerButton:focus,
+.layout-tv .skinHeader .headerButton:focus-visible,
+.layout-tv .skinHeader .emby-tab-button:focus,
+.layout-tv .skinHeader .emby-tab-button:focus-visible {
+  background-color: var(--jf-focus-surface) !important;
+  color: #fff !important;
+  box-shadow: var(--jf-focus-glow-sm);
+  outline: none !important;
+}
