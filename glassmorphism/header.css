@@ -50,13 +50,59 @@
   pointer-events: none;
 }
 
+.layout-tv .headerTabs.sectionTabs:not(.hide) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+@media (min-width: 100em) {
+  .layout-tv .headerTabs.sectionTabs:not(.hide) {
+    min-height: 4.3em;
+  }
+}
+
+.layout-tv .headerTabs .emby-tabs-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.45em 0.8em;
+}
+
 .layout-tv .skinHeader .headerButton,
 .layout-tv .skinHeader .emby-tab-button {
-  transition: background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+  transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
 }
 
 .layout-tv .skinHeader .emby-tab-button {
-  border-radius: 0.75em;
+  padding: 0.45em 1.15em !important;
+  border-radius: 9999px !important;
+  line-height: 1.25;
+  overflow: visible;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Neutralize Jellyfin's #00a4dc cyan hover on header tabs & icons with a dull frosted pill */
+.skinHeader .emby-tab-button:hover,
+.skinHeader .headerButton:hover:not(:disabled),
+.skinHeader .paper-icon-button-light:hover:not(:disabled),
+.skinHeader .paper-icon-button-light:active:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.layout-tv .skinHeader .emby-tab-button.emby-tab-button-active {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.layout-tv .skinHeader .emby-tab-button.emby-tab-button-active:hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #fff !important;
 }
 
 .layout-tv .skinHeader .emby-tab-button.show-focus:focus,
