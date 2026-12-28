@@ -276,11 +276,11 @@
 .layout-tv .card.show-animation .cardBox,
 .layout-tv .cardBox {
     position: relative;
-    transition: transform 0.14s var(--jf-ease-default);
+    transition: none !important;
     will-change: auto;
 }
 
-/* Render focus ring/glow on a static pseudo-element and fade opacity only (compositor-only, zero repaint) */
+/* Render focus ring/glow on a static pseudo-element toggled via opacity without transition (compositor-only, zero repaint) */
 .layout-tv .cardBox::after {
     content: "";
     position: absolute;
@@ -290,7 +290,17 @@
     opacity: 0;
     pointer-events: none;
     z-index: 2;
-    transition: opacity 0.14s var(--jf-ease-default);
+    transition: none !important;
+}
+
+/* Skip per-scroll lazy-image fade-in animations and 20x20 blurhash canvases during TV grid scrolling */
+.layout-tv .lazy-image-fadein-fast,
+.layout-tv .lazy-image-fadein {
+    animation: none !important;
+}
+
+.layout-tv .blurhash-canvas {
+    display: none !important;
 }
 
 .layout-tv .card:focus,
