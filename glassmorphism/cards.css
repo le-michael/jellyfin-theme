@@ -138,12 +138,12 @@
 .detailImageContainer .card .cardOverlayContainer,
 .detailImageContainer .card .cardContent,
 .detailImageContainer .card .blurhash-canvas,
-.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardScalable,
-.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardPadder,
-.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardImageContainer,
-.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardOverlayContainer,
-.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .cardContent,
-.cardBox:not(:has(.cardFooter)):not(:has(.cardText)) .blurhash-canvas {
+.cardBox:not(.cardBox-bottompadded):not(.visualCardBox) .cardScalable,
+.cardBox:not(.cardBox-bottompadded):not(.visualCardBox) .cardPadder,
+.cardBox:not(.cardBox-bottompadded):not(.visualCardBox) .cardImageContainer,
+.cardBox:not(.cardBox-bottompadded):not(.visualCardBox) .cardOverlayContainer,
+.cardBox:not(.cardBox-bottompadded):not(.visualCardBox) .cardContent,
+.cardBox:not(.cardBox-bottompadded):not(.visualCardBox) .blurhash-canvas {
     border-radius: var(--jf-card-borderRadius);
 }
 
@@ -200,7 +200,7 @@
     border-radius: 9999px !important;
     padding: 0.22em 0.65em !important;
     transform-origin: left center;
-    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+    transition: transform 0.13s var(--jf-ease-default);
 }
 
 .layout-tv .sectionTitleTextButton:not(.padded-left) {
@@ -238,8 +238,19 @@
     padding-left: 24px !important;
 }
 
+/* Skip layout & paint for off-screen TV shelf rows while preserving focus glow clearance */
+.layout-tv .homeSectionsContainer .verticalSection:not(:empty),
+.layout-tv #genresTab .verticalSection:not(:empty),
+.layout-tv #suggestionsTab .verticalSection:not(:empty) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 812px;
+    padding-top: 8px;
+    padding-bottom: 24px;
+}
+
 .layout-tv .card {
     overflow: visible;
+    contain: layout style;
 }
 
 .layout-tv .card.show-focus:not(.show-animation) .cardBox.visualCardBox {
@@ -255,8 +266,8 @@
 .layout-tv .card.show-animation .cardBox,
 .layout-tv .cardBox {
     position: relative;
-    transition: transform 0.18s var(--jf-ease-default);
-    will-change: transform;
+    transition: transform 0.14s var(--jf-ease-default);
+    will-change: auto;
 }
 
 /* Render focus ring/glow on a static pseudo-element and fade opacity only (compositor-only, zero repaint) */
@@ -269,7 +280,7 @@
     opacity: 0;
     pointer-events: none;
     z-index: 2;
-    transition: opacity 0.18s var(--jf-ease-default);
+    transition: opacity 0.14s var(--jf-ease-default);
 }
 
 .layout-tv .card:focus,
@@ -278,9 +289,12 @@
     z-index: 10;
 }
 
+.layout-tv .card.show-animation:focus .cardBox,
+.layout-tv .card.show-animation:focus-visible .cardBox,
 .layout-tv .card:focus .cardBox,
 .layout-tv .card:focus-visible .cardBox {
     transform: scale(1.04) !important;
+    will-change: transform;
 }
 
 .layout-tv .card:focus .cardBox::after,
@@ -324,7 +338,7 @@
 
 .layout-tv .homeLibraryButton {
     position: relative;
-    transition: transform 0.18s var(--jf-ease-default);
+    transition: transform 0.14s var(--jf-ease-default);
 }
 
 .layout-tv .homeLibraryButton::after {
@@ -335,12 +349,13 @@
     box-shadow: var(--jf-focus-glow);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.18s var(--jf-ease-default);
+    transition: opacity 0.14s var(--jf-ease-default);
 }
 
 .layout-tv .homeLibraryButton:focus,
 .layout-tv .homeLibraryButton:focus-visible {
     transform: scale(1.04) !important;
+    will-change: transform;
     outline: none !important;
 }
 
@@ -370,7 +385,7 @@
     padding: 0.55em !important;
     margin-bottom: 0.6em;
     transform-origin: left center;
-    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default);
+    transition: transform 0.13s var(--jf-ease-default);
 }
 
 .layout-tv .listItem.listItem-largeImage:hover {
@@ -388,7 +403,6 @@
 /* TV mode settings/menu list rows (e.g. User Preferences): frosted rows instead of solid #00a4dc bars */
 .layout-tv .listItem-border {
     border-radius: 0.75em !important;
-    transition: background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
 }
 
 .layout-tv .listItem-border:hover {
@@ -413,7 +427,7 @@
 /* TV mode toolbar icon buttons, ActionSheet close, alpha picker & Search on-screen keyboard */
 .layout-tv .paper-icon-button-light:not(:disabled) {
     border-radius: 9999px;
-    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+    transition: transform 0.13s var(--jf-ease-default);
 }
 
 .layout-tv .paper-icon-button-light:hover:not(:disabled),
@@ -433,7 +447,7 @@
 
 .layout-tv .alphaPickerButton-tv {
     border-radius: 9999px !important;
-    transition: transform 0.15s var(--jf-ease-default), background-color 0.18s var(--jf-ease-default), box-shadow 0.18s var(--jf-ease-default), color 0.18s var(--jf-ease-default);
+    transition: transform 0.12s var(--jf-ease-default);
 }
 
 .layout-tv .alphaPickerButton-tv:hover {
@@ -457,7 +471,7 @@
 .layout-tv .overview-expand.emby-button,
 .layout-tv .button-flat.emby-button:not(.detailButton):not(.sectionTitleTextButton):not(.headerButton):not(.emby-tab-button) {
     border-radius: 9999px !important;
-    transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+    transition: transform 0.13s var(--jf-ease-default);
 }
 
 .layout-tv .button-link.emby-button:hover,
@@ -492,7 +506,6 @@
     background-color: var(--jf-palette-background-transparent);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
     padding-inline: 1em;
-    transition: background-color 0.2s var(--jf-ease-default), border-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default);
 }
 
 .layout-tv .emby-textarea {

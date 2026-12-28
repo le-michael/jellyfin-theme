@@ -70,6 +70,14 @@
   border-radius: 0 !important;
 }
 
+/* TV mode: replace full-viewport live backdrop-filter blur with rich translucent dark scrim */
+.layout-tv .dialog.dialog-fullscreen,
+.layout-tv .dialog.actionsheet-fullscreen {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: rgba(18, 18, 22, 0.94);
+}
+
 .dialog.dialog-fullscreen::before,
 .dialog.actionsheet-fullscreen::before {
   display: none;
@@ -85,7 +93,7 @@
 
 .layout-tv .actionSheetMenuItem {
   border-radius: var(--jf-card-borderRadius);
-  transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+  transition: transform 0.12s var(--jf-ease-default);
 }
 
 .layout-tv .actionSheetMenuItem:hover {
@@ -110,7 +118,7 @@
 /* TV mode Sort & Filter dialogs: replace #00a4dc cyan focus on radios, checkboxes & collapsible headers */
 .layout-tv .emby-collapsible-button {
   border-radius: 0.75em !important;
-  transition: transform 0.18s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+  transition: transform 0.12s var(--jf-ease-default);
 }
 
 .layout-tv .emby-collapsible-button.show-focus:focus,

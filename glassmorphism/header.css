@@ -72,7 +72,7 @@
 
 .layout-tv .skinHeader .headerButton,
 .layout-tv .skinHeader .emby-tab-button {
-  transition: transform 0.2s var(--jf-ease-default), background-color 0.2s var(--jf-ease-default), box-shadow 0.2s var(--jf-ease-default), color 0.2s var(--jf-ease-default);
+  transition: transform 0.13s var(--jf-ease-default);
 }
 
 .layout-tv .skinHeader .emby-tab-button {
