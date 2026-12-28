@@ -55,11 +55,17 @@ Follow these simple steps to apply the Glassmorphism theme to your Jellyfin inst
 
 1. Open your Jellyfin dashboard.
 2. Navigate to `Dashboard > Branding > Custom CSS`.
-3. Paste the following CSS import link:
+3. Paste the following CSS import link (hosted via GitHub Pages as a single bundled stylesheet, auto-deployed from `main`):
+
+   ```css
+   @import 'https://michael-le.dev/jellyfin-theme/theme.css';
+   ```
+
+   Alternatively, you can import via jsDelivr:
 
    ```css
    @import 'https://cdn.jsdelivr.net/gh/le-michael/jellyfin-theme@main/glassmorphism/theme.css';
-    ```
+   ```
 
    with liquid glass (only works on Chromium-based browsers)
 
