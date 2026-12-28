@@ -1,0 +1,58 @@
+name: Deploy Theme to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Pages bundle
+        run: |
+          mkdir -p _site/glassmorphism
+          touch _site/.nojekyll
+          cp glassmorphism/*.css _site/glassmorphism/
+          python3 -c '
+          import pathlib, re
+          src = pathlib.Path("glassmorphism")
+          theme = (src / "theme.css").read_text()
+          files = re.findall(r"@import\s+url\([\"\x27]\./([^\"\x27]+)[\"\x27]\);", theme)
+          assert files, "No relative @import entries found in glassmorphism/theme.css"
+          parts = []
+          for name in files:
+              p = src / name
+              assert p.is_file(), f"Missing imported stylesheet: {p}"
+              parts.append(f"/* === {name} === */\n" + p.read_text().rstrip() + "\n")
+          pathlib.Path("_site/theme.css").write_text("\n".join(parts))
+          print("Bundled", len(files), "files into _site/theme.css")
+          '
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
