@@ -1,4 +1,6 @@
-.detailImageContainer{
+/* Hide redundant detail poster on Desktop & TV (keep it visible on Mobile where .infoWrapper reserves left space) */
+.layout-desktop .detailImageContainer,
+.layout-tv .detailImageContainer {
     display: none;
 }
 
@@ -66,20 +68,17 @@
     background-color: transparent;
 }
 
-.detailRibbon{
-    padding-left: 3%;
+.detailRibbon {
+    background-color: transparent;
 }
 
 .detailLogo {
     left: 9dvw;
 }
 
-
-.detailRibbon{
+.layout-desktop .detailRibbon {
     padding-left: 7dvw !important;
-    background-color: transparent;
     display: block;
-    
 }
 
 .layout-desktop .detailPagePrimaryContent{
@@ -149,8 +148,8 @@
 .layout-desktop .backdropContainer,
 .layout-tv .backdropContainer {
     position: absolute;
-    left: 30dvw;
-    width: 70dvw;
+    left: 30%;
+    width: 70%;
     right: 0;
 }
 
@@ -160,8 +159,8 @@
   background-image: linear-gradient(90deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%),
                     linear-gradient(360deg, var(--jf-palette-background-default), rgba(24, 24, 24, 0) 60%);
   background-size: cover;
-  left: 30dvw;
-  width: 70dvw;
+  left: 30%;
+  width: 70%;
   right: 0;
   position: absolute;
   opacity: 1;
@@ -233,7 +232,8 @@ body.withSectionTabs #reactRoot > .backdropContainer > .backdropImage {
     -webkit-backdrop-filter: blur(16px) saturate(50%) brightness(30%);
     background-color: var(--jf-palette-background-transparent);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: .1em 1em !important;
+    padding: .1em 2.2em .1em 1em !important;
+    text-overflow: ellipsis;
 }
 
 /* TV mode: avoid 4x live backdrop-filter blur surfaces on detail track selects */
@@ -267,7 +267,7 @@ body.withSectionTabs #reactRoot > .backdropContainer > .backdropImage {
 }
 
 .detailTrackSelect option:checked{
-    background-color: #00a5dc !important;
+    background-color: #3f3f46 !important;
     color: #ffffff;
 }
 

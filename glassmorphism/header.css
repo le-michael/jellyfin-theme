@@ -22,7 +22,48 @@
 
 }
 
+/* Desktop & Mobile MUI AppBar: frosted monochrome avatar & active nav pill */
+.MuiAvatar-colorDefault {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.MuiAppBar-root .MuiButton-textPrimary {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+.MuiAppBar-root .MuiButton-textPrimary:hover {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
 /* TV mode header */
+.layout-tv .skinHeader {
+  contain: layout style;
+}
+
+.layout-tv .headerLeft,
+.layout-tv .headerRight,
+.layout-tv .headerTop {
+  overflow: visible !important;
+}
+
+.layout-tv .headerLeft {
+  min-width: 0;
+}
+
+.layout-tv .pageTitle:not(.pageTitleWithLogo) {
+  display: block;
+  line-height: 1.7em;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .layout-tv .skinHeader.skinHeader-withBackground:not(.semiTransparent) {
   background-color: var(--jf-palette-background-transparent) !important;
   backdrop-filter: var(--jf-blur-base);
@@ -59,7 +100,8 @@
 
 @media (min-width: 100em) {
   .layout-tv .headerTabs.sectionTabs:not(.hide) {
-    min-height: 4.3em;
+    margin-top: -3.75em;
+    min-height: 3.75em;
   }
 }
 
@@ -67,12 +109,28 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.45em 0.8em;
+  padding: 0.8em;
 }
 
 .layout-tv .skinHeader .headerButton,
 .layout-tv .skinHeader .emby-tab-button {
   transition: transform 0.13s var(--jf-ease-default);
+}
+
+/* Match TV header icon buttons (Back, Home, Sync, Search, User) to the 43px tab pill height */
+.layout-tv .skinHeader .headerButton {
+  width: 2.15em;
+  height: 2.15em;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px !important;
+}
+
+.layout-tv .skinHeader .headerButton > .material-icons {
+  font-size: 1.25em !important;
+  line-height: 1;
 }
 
 .layout-tv .skinHeader .emby-tab-button {
@@ -105,6 +163,9 @@
   color: #fff !important;
 }
 
+.layout-tv .skinHeader .headerButton.show-focus:focus,
+.layout-tv .skinHeader .headerButton:focus,
+.layout-tv .skinHeader .headerButton:focus-visible,
 .layout-tv .skinHeader .emby-tab-button.show-focus:focus,
 .layout-tv .skinHeader .emby-tab-button.show-focus:focus-visible {
   transform: scale(1.06) !important;

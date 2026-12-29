@@ -94,33 +94,61 @@
 }
 
 .indicator,
-.mediaSourceIndicator {
-    background-color: var(--jf-palette-background-transparent);
+.mediaSourceIndicator,
+.countIndicator,
+.playedIndicator,
+.fullSyncIndicator {
+    background-color: rgba(var(--jf-prim-background-default), 0.78) !important;
     backdrop-filter: var(--jf-blur-base);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
-    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff !important;
 }
 
-.innerCardFooterClear{
-    bottom: 1em;
-    right: 1em;
-    left: 1em;
+.indicator > svg,
+.mediaSourceIndicator > svg,
+.countIndicator > svg,
+.playedIndicator > svg,
+.fullSyncIndicator > svg {
+    fill: #fff !important;
+}
+
+.innerCardFooterClear {
+    bottom: 0.45em;
+    right: 0.75em;
+    left: 0.75em;
+}
+
+.layout-desktop .cardOverlayButton-br {
+    bottom: 1.15em;
 }
 
 .itemProgressBar, .itemProgressBarForeground {
-    height: 1em;
+    height: 0.35em;
     border-radius: 999px;
     backdrop-filter: var(--jf-blur-base);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
 }
 
 .itemProgressBar{
-    background-color: var(--jf-palette-background-transparent);
+    background-color: rgba(var(--jf-prim-background-default), 0.65);
 
 }
 
 .itemProgressBarForeground{
-    background-color: var(--jf-palette-primary-main-transparent);
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+.MuiLinearProgress-colorPrimary {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+.MuiLinearProgress-barColorPrimary {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.cardScalable > a {
+    color: inherit;
 }
 
 .detailImageContainer .card .cardBox {
@@ -187,6 +215,33 @@
 .itemDetailPage .itemsContainer,
 .padded-left .itemsContainer:not(.padded-left) {
     padding-inline: 0 !important;
+}
+
+/* Clip off-screen horizontal shelf cards on Desktop without clipping vertical card hover lift */
+.layout-desktop .emby-scroller {
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+/* Neutralize Jellyfin #00a4dc cyan across Desktop & Mobile icon buttons, tabs, links & flat buttons */
+.paper-icon-button-light:hover:not(:disabled),
+.paper-icon-button-light:active:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+}
+
+.button-flat:hover:not(:disabled),
+.emby-tab-button:hover,
+.emby-tab-button-active {
+    color: #fff !important;
+}
+
+.button-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.button-link:hover {
+    color: #fff !important;
 }
 
 /* TV mode card alignment, section heading focus, and GPU-composited frosted-white focus glow */
@@ -333,17 +388,12 @@
 
 /* Avoid nested backdrop-filter GPU readbacks inside scaling TV cards */
 .layout-tv .indicator,
-.layout-tv .mediaSourceIndicator {
+.layout-tv .mediaSourceIndicator,
+.layout-tv .countIndicator,
+.layout-tv .playedIndicator,
+.layout-tv .fullSyncIndicator {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background-color: rgba(var(--jf-prim-background-default), 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #fff;
-}
-
-.layout-tv .indicator > svg,
-.layout-tv .mediaSourceIndicator > svg {
-    fill: #fff;
 }
 
 .layout-tv .itemProgressBar,
@@ -532,18 +582,23 @@
     border-radius: var(--jf-card-borderRadius);
 }
 
-.layout-tv .emby-input:focus,
-.layout-tv .emby-textarea:focus {
-    background-color: var(--jf-focus-surface) !important;
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select-withcolor:focus {
     border-color: var(--jf-focus-border) !important;
-    box-shadow: var(--jf-focus-glow-sm);
-    color: #fff;
     outline: none !important;
 }
 
-.layout-tv .inputLabelFocused,
-.layout-tv .selectLabelFocused,
-.layout-tv .textareaLabelFocused {
+.layout-tv .emby-input:focus,
+.layout-tv .emby-textarea:focus {
+    background-color: var(--jf-focus-surface) !important;
+    box-shadow: var(--jf-focus-glow-sm);
+    color: #fff;
+}
+
+.inputLabelFocused,
+.selectLabelFocused,
+.textareaLabelFocused {
     color: #fff !important;
 }
 

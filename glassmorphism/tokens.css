@@ -1,14 +1,27 @@
 html:root{
     --jf-prim-background-default: 24, 24, 27;
     --jf-prim-background-paper: 35, 35, 40;
-    --jf-prim-primary-main: 0, 164, 220;
+    --jf-prim-primary-main: 255, 255, 255;
 
     --jf-palette-background-default: rgb(var(--jf-prim-background-default));
     --jf-palette-background-paper: rgb(var(--jf-prim-background-paper));
     --jf-palette-background-transparent: rgba(var(--jf-prim-background-paper), 0.6);
-    --jf-palette-primary-main: rgb(var(--jf-prim-primary-main));
-    --jf-palette-primary-main-transparent: rgba(var(--jf-prim-primary-main), 0.6);
-    --jf-palette-secondary-main-transparent: rgba(var(--jf-prim-primary-main), 0.2);
+    --jf-palette-primary-main: rgba(var(--jf-prim-primary-main), 0.92);
+    --jf-palette-primary-mainChannel: 255 255 255;
+    --jf-palette-primary-light: #ffffff;
+    --jf-palette-primary-lightChannel: 255 255 255;
+    --jf-palette-primary-dark: rgba(var(--jf-prim-primary-main), 0.72);
+    --jf-palette-primary-darkChannel: 255 255 255;
+    --jf-palette-primary-contrastText: #18181b;
+    --jf-palette-primary-main-transparent: rgba(var(--jf-prim-primary-main), 0.82);
+    --jf-palette-secondary-main: rgba(var(--jf-prim-primary-main), 0.92);
+    --jf-palette-secondary-mainChannel: 255 255 255;
+    --jf-palette-secondary-dark: rgba(var(--jf-prim-primary-main), 0.72);
+    --jf-palette-secondary-main-transparent: rgba(var(--jf-prim-primary-main), 0.12);
+    --jf-palette-info-main: rgba(var(--jf-prim-primary-main), 0.92);
+    --jf-palette-info-light: #ffffff;
+    --jf-palette-info-dark: rgba(var(--jf-prim-primary-main), 0.72);
+    --jf-palette-info-contrastText: #18181b;
     --jf-radius-base: 1.2em;
     --jf-blur-base: blur(16px) saturate(180%);
     --jf-ease-default: cubic-bezier(0.16, 1, 0.3, 1);
