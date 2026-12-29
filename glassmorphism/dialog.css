@@ -26,8 +26,80 @@
 
 }
 
-.MuiMenuItem-gutters:hover{
-    background-color: var(--jf-palette-secondary-main-transparent);
+.MuiMenuItem-gutters:hover,
+.actionSheetMenuItem:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Desktop & Mobile MUI controls, drawers, menus, buttons & legacy form inputs: match TV frosted monochrome */
+.MuiListItemButton-root.Mui-selected,
+.MuiMenuItem-root.Mui-selected,
+.navMenuOption-selected {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+    color: #fff !important;
+}
+
+.MuiListItemButton-root.Mui-selected:hover,
+.MuiMenuItem-root.Mui-selected:hover,
+.navMenuOption:hover {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.MuiButton-containedPrimary,
+.button-submit,
+.raised.button-submit {
+    background-color: var(--jf-focus-surface) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: none !important;
+}
+
+.MuiButton-containedPrimary:hover,
+.button-submit:hover,
+.raised.button-submit:hover {
+    background-color: rgba(255, 255, 255, 0.24) !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.MuiButtonGroup-groupedContainedPrimary:not(:last-of-type) {
+    border-right-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.MuiCheckbox-root.Mui-checked,
+.MuiRadio-root.Mui-checked,
+.MuiSwitch-switchBase.Mui-checked {
+    color: #fff !important;
+}
+
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+    background-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.MuiBadge-dot.MuiBadge-colorInfo {
+    background-color: #fff !important;
+    color: #18181b !important;
+}
+
+.MuiFilledInput-underline::after,
+.MuiInput-underline::after {
+    border-bottom-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+    color: #fff !important;
+}
+
+.MuiLink-root {
+    color: rgba(255, 255, 255, 0.9) !important;
+    text-decoration-color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.mdl-spinner__circle,
+.mdl-spinner__layer-1,
+.mdl-spinner__layer-2,
+.mdl-spinner__layer-3,
+.mdl-spinner__layer-4 {
+    border-color: rgba(255, 255, 255, 0.85) !important;
 }
 
 .css-1v2vhpl{
@@ -83,10 +155,6 @@
   display: none;
 }
 
-.actionSheetMenuItem:hover{
-    background-color: var(--jf-palette-secondary-main-transparent);
-}
-
 .layout-tv .actionSheetScroller {
   padding: 16px 24px;
 }
@@ -130,21 +198,23 @@
   outline: none !important;
 }
 
+.mdl-radio__circles svg .mdl-radio__inner-circle,
+.mdl-radio__circles svg .mdl-radio__outer-circle,
 .layout-tv .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__inner-circle,
 .layout-tv .mdl-radio.show-focus .mdl-radio__button:focus + .mdl-radio__circles svg .mdl-radio__outer-circle {
   color: #fff !important;
 }
 
-.layout-tv .mdl-radio__focus-circle {
+.mdl-radio__focus-circle {
   background-color: rgba(255, 255, 255, 0.22) !important;
 }
 
-.layout-tv .emby-checkbox:focus + span + .checkboxOutline {
+.emby-checkbox:focus + span + .checkboxOutline {
   border-color: var(--jf-focus-border) !important;
   box-shadow: var(--jf-focus-glow-sm);
 }
 
-.layout-tv .emby-checkbox:checked + span + .checkboxOutline {
+.emby-checkbox:checked + span + .checkboxOutline {
   border-color: var(--jf-focus-border) !important;
   background-color: var(--jf-focus-surface) !important;
 }
